@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grocery Store Demo — Join Club</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('form') }}">Join Club</a>
+      <a href="{{ url_for('data') }}">Products</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Join our Grocery Club</h1>
+    <p>Sign up with your details to receive special offers and coupons by email.</p>
+
+    <form method="POST" action="{{ url_for('form') }}" class="form">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" placeholder="John Doe" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="john@example.com" required>
+
+      <label for="number">Favorite Grocery Aisle Number</label>
+      <input id="number" name="number" type="number" placeholder="e.g. 5" required>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+
+    {% if submitted %}
+      <section class="result">
+        <h2>Thanks for joining, {{ submitted.name }}!</h2>
+        <p>We’ll send coupons to <strong>{{ submitted.email }}</strong>.</p>
+        <p>Your favorite aisle is: <strong>{{ submitted.number }}</strong>.</p>
+      </section>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Grocery Store Demo — Join our community</p>
+  </footer>
+</body>
+</html>

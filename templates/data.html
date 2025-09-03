@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grocery Store Demo — Products</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('form') }}">Join Club</a>
+      <a href="{{ url_for('data') }}">Products</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Available Grocery Products</h1>
+    <p>Here’s a list of items from <code>data.csv</code>:</p>
+
+    {% if rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            {% for h in rows[0].keys() %}
+              <th>{{ h }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% for v in row.values() %}
+                <td>{{ v }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p><em>No products found. Please check that <strong>data.csv</strong> exists in the project folder.</em></p>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Grocery Store Demo — Product Data</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grocery Store Demo — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('form') }}">Join Club</a>
+      <a href="{{ url_for('data') }}">Products</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Welcome to Grocery Store Demo</h1>
+    <p>
+      This Flask app demonstrates full-stack development with grocery data.
+      Explore our products, join our club, and see how forms and CSV data work together!
+    </p>
+
+    <section class="cta">
+      <a class="btn" href="{{ url_for('form') }}">Join our Grocery Club</a>
+      <a class="btn outline" href="{{ url_for('data') }}">View Grocery Products</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Grocery Store Demo — Built with Flask</p>
+  </footer>
+</body>
+</html>
